@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="midnight"], [data-theme="midnight"] *, [data-theme="ash"], [data-theme="ash"] *));
+
+:root,
+[data-theme="dark"] {
+  --vx-rail: #1e1f22;
+  --vx-sidebar: #2b2d31;
+  --vx-main: #313338;
+  --vx-surface: #232428;
+  --vx-elevated: #111214;
+  --vx-input: #383a40;
+  --vx-hover: rgba(255, 255, 255, 0.06);
+  --vx-active: rgba(255, 255, 255, 0.11);
+  --vx-border: rgba(255, 255, 255, 0.07);
+  --vx-text-primary: #f2f3f5;
+  --vx-text-secondary: #b5bac1;
+  --vx-text-muted: #80848e;
+  --vx-accent: #5865f2;
+  --vx-accent-hover: #4752c4;
+  --vx-green: #23a559;
+  --vx-yellow: #f0b232;
+  --vx-red: #f23f43;
+  --vx-mention-bg: rgba(240, 178, 50, 0.12);
+  --vx-mention-border: rgba(240, 178, 50, 0.45);
+  --vx-scrollbar-thumb: #1a1b1e;
+  --vx-scrollbar-track: transparent;
+  --vx-font-scale: 1;
+}
+
+[data-theme="midnight"] {
+  --vx-rail: #000000;
+  --vx-sidebar: #0b0c0e;
+  --vx-main: #111215;
+  --vx-surface: #070809;
+  --vx-elevated: #050507;
+  --vx-input: #1b1d22;
+  --vx-hover: rgba(255, 255, 255, 0.06);
+  --vx-active: rgba(255, 255, 255, 0.12);
+  --vx-border: rgba(255, 255, 255, 0.08);
+  --vx-text-primary: #f4f5f7;
+  --vx-text-secondary: #a8aeb8;
+  --vx-text-muted: #707580;
+  --vx-accent: #5865f2;
+  --vx-accent-hover: #4752c4;
+  --vx-green: #23a559;
+  --vx-yellow: #f0b232;
+  --vx-red: #f23f43;
+  --vx-mention-bg: rgba(240, 178, 50, 0.14);
+  --vx-mention-border: rgba(240, 178, 50, 0.5);
+  --vx-scrollbar-thumb: #202227;
+  --vx-scrollbar-track: transparent;
+}
+
+[data-theme="ash"] {
+  --vx-rail: #202225;
+  --vx-sidebar: #2f3136;
+  --vx-main: #36393f;
+  --vx-surface: #292b2f;
+  --vx-elevated: #18191c;
+  --vx-input: #40444b;
+  --vx-hover: rgba(255, 255, 255, 0.06);
+  --vx-active: rgba(255, 255, 255, 0.11);
+  --vx-border: rgba(255, 255, 255, 0.08);
+  --vx-text-primary: #f6f6f7;
+  --vx-text-secondary: #b9bbbe;
+  --vx-text-muted: #72767d;
+  --vx-accent: #5865f2;
+  --vx-accent-hover: #4752c4;
+  --vx-green: #3ba55d;
+  --vx-yellow: #faa81a;
+  --vx-red: #ed4245;
+  --vx-mention-bg: rgba(250, 168, 26, 0.12);
+  --vx-mention-border: rgba(250, 168, 26, 0.45);
+  --vx-scrollbar-thumb: #202225;
+  --vx-scrollbar-track: transparent;
+}
+
+[data-theme="light"] {
+  --vx-rail: #e3e5e8;
+  --vx-sidebar: #f2f3f5;
+  --vx-main: #ffffff;
+  --vx-surface: #ebedef;
+  --vx-elevated: #ffffff;
+  --vx-input: #ebedef;
+  --vx-hover: rgba(6, 6, 7, 0.05);
+  --vx-active: rgba(6, 6, 7, 0.09);
+  --vx-border: rgba(6, 6, 7, 0.09);
+  --vx-text-primary: #060607;
+  --vx-text-secondary: #4e5058;
+  --vx-text-muted: #6d6f78;
+  --vx-accent: #5865f2;
+  --vx-accent-hover: #4752c4;
+  --vx-green: #1f8b4c;
+  --vx-yellow: #c27c0e;
+  --vx-red: #da373c;
+  --vx-mention-bg: rgba(240, 178, 50, 0.16);
+  --vx-mention-border: rgba(240, 178, 50, 0.55);
+  --vx-scrollbar-thumb: #c4c9ce;
+  --vx-scrollbar-track: transparent;
+}
+
+@layer base {
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-size: calc(16px * var(--vx-font-scale, 1));
+    color: var(--vx-text-primary);
+    background-color: var(--vx-main);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vx-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vx-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vx-text-muted);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes vx-flash {
+  0% { background-color: rgba(88, 101, 242, 0.35); }
+  100% { background-color: transparent; }
+}
+
+.animate-vx-flash {
+  animation: vx-flash 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes vx-pop {
+  0% { opacity: 0; transform: scale(0.96) translateY(4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-vx-pop {
+  animation: vx-pop 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

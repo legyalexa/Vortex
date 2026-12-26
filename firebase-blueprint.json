@@ -1,0 +1,281 @@
+{
+  "entities": {
+    "PublicUser": {
+      "title": "PublicUser",
+      "description": "Public user profile without PII or private notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "discriminator": { "type": "string", "minLength": 4, "maxLength": 4 },
+        "avatar": { "type": "string", "maxLength": 350000 },
+        "banner": { "type": "string", "maxLength": 350000 },
+        "bannerType": { "type": "string", "enum": ["color", "gradient", "image"] },
+        "bio": { "type": "string", "maxLength": 500 },
+        "customStatus": { "type": "object" },
+        "presence": { "type": "string", "enum": ["online", "idle", "dnd", "invisible"] },
+        "activity": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "username", "displayName", "discriminator", "avatar", "banner", "bannerType", "bio", "presence", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Private user PII, settings, notes, and notification preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "settings": { "type": "object" },
+        "privateNotes": { "type": "object" },
+        "serverNotifications": { "type": "object" },
+        "collapsedCategories": { "type": "array" },
+        "unreadTargets": { "type": "object" },
+        "newDividerMessageId": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "settings", "privateNotes", "serverNotifications", "collapsedCategories", "unreadTargets", "newDividerMessageId", "updatedAt"]
+    },
+    "UserMembership": {
+      "title": "UserMembership",
+      "description": "Index of servers a user has joined",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serverId", "userId", "joinedAt"]
+    },
+    "UsernameLookup": {
+      "title": "UsernameLookup",
+      "description": "Unique handle reservation mapping username to userId",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9_]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "userId", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request, accepted friendship, or block between two users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUserId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "blocked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fromUserId", "toUserId", "participantIds", "status", "createdAt", "updatedAt"]
+    },
+    "Server": {
+      "title": "Server",
+      "description": "Community server with channels, categories, roles, and emojis",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "icon": { "type": "string", "maxLength": 350000 },
+        "banner": { "type": "string", "maxLength": 350000 },
+        "description": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "isPublic": { "type": "boolean" },
+        "template": { "type": "string", "maxLength": 50 },
+        "categories": { "type": "array" },
+        "channels": { "type": "array" },
+        "roles": { "type": "array" },
+        "customEmojis": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "icon", "description", "ownerId", "inviteCode", "isPublic", "categories", "channels", "roles", "customEmojis", "createdAt", "updatedAt"]
+    },
+    "ServerInvite": {
+      "title": "ServerInvite",
+      "description": "6-digit invite code lookup document for joining a server across networks",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "serverId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "serverId", "serverName", "ownerId", "createdAt"]
+    },
+    "ServerMember": {
+      "title": "ServerMember",
+      "description": "Membership record inside a server subcollection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleIds": { "type": "array" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "nickname": { "type": "string", "maxLength": 64 },
+        "inviteCodeUsed": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" }
+      },
+      "required": ["userId", "serverId", "roleIds", "joinedAt"]
+    },
+    "ServerBan": {
+      "title": "ServerBan",
+      "description": "Banned user record inside a server subcollection",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bannedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "serverId", "bannedBy", "createdAt"]
+    },
+    "VoicePeer": {
+      "title": "VoicePeer",
+      "description": "Active voice channel participant and soundboard event emitter",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channelId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "muted": { "type": "boolean" },
+        "deafened": { "type": "boolean" },
+        "cameraOn": { "type": "boolean" },
+        "screenSharing": { "type": "boolean" },
+        "speaking": { "type": "boolean" },
+        "lastSoundboardClip": { "type": "string", "maxLength": 32 },
+        "lastSoundboardAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "serverId", "channelId", "muted", "deafened", "cameraOn", "screenSharing", "speaking", "updatedAt"]
+    },
+    "DMThread": {
+      "title": "DMThread",
+      "description": "1-on-1 or Group Direct Message thread",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["dm", "group"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "icon": { "type": "string", "maxLength": 350000 },
+        "participantIds": { "type": "array" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastMessageAt": { "type": "number" }
+      },
+      "required": ["id", "type", "participantIds", "createdAt", "lastMessageAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Channel or DM message with optional attachments, polls, and reactions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["channel", "dm"] },
+        "threadParentId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "content": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "number" },
+        "pinned": { "type": "boolean" },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "attachments": { "type": "array" },
+        "reactions": { "type": "array" },
+        "poll": { "type": "object" },
+        "inviteEmbed": { "type": "object" },
+        "forumMeta": { "type": "object" },
+        "published": { "type": "boolean" },
+        "linkPreview": { "type": "object" }
+      },
+      "required": ["id", "targetId", "targetType", "authorId", "content", "createdAt", "reactions"]
+    },
+    "DMCall": {
+      "title": "DMCall",
+      "description": "Real-time DM voice call signaling and participant state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^active$" },
+        "callSessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dmId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["ringing", "active", "ended"] },
+        "activeParticipantIds": { "type": "array" },
+        "participantStates": { "type": "object" },
+        "offer": { "type": "string", "maxLength": 40000 },
+        "answer": { "type": "string", "maxLength": 40000 },
+        "callerCandidates": { "type": "array" },
+        "calleeCandidates": { "type": "array" },
+        "startedAt": { "type": "number" },
+        "answeredAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "callSessionId", "dmId", "callerId", "status", "activeParticipantIds", "participantStates", "startedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUser" },
+      "description": "Public user profile document"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Private user PII, settings, private notes, and server notification preferences"
+    },
+    "/users/{userId}/memberships/{serverId}": {
+      "schema": { "$ref": "#/entities/UserMembership" },
+      "description": "Server IDs joined by the user"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameLookup" },
+      "description": "Unique lowercase handle reservation for O(1) friend lookups"
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Pending, accepted, or blocked friendships between users"
+    },
+    "/servers/{serverId}": {
+      "schema": { "$ref": "#/entities/Server" },
+      "description": "Server metadata, channels, categories, roles, and custom emojis"
+    },
+    "/serverInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/ServerInvite" },
+      "description": "6-digit invite code lookup records"
+    },
+    "/servers/{serverId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ServerMember" },
+      "description": "Server member subcollection"
+    },
+    "/servers/{serverId}/bans/{bannedUserId}": {
+      "schema": { "$ref": "#/entities/ServerBan" },
+      "description": "Server ban subcollection"
+    },
+    "/servers/{serverId}/voicePeers/{peerId}": {
+      "schema": { "$ref": "#/entities/VoicePeer" },
+      "description": "Real-time voice presence and soundboard sync per server"
+    },
+    "/servers/{serverId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside server channels"
+    },
+    "/dmThreads/{dmId}": {
+      "schema": { "$ref": "#/entities/DMThread" },
+      "description": "1-on-1 and Group DM threads"
+    },
+    "/dmThreads/{dmId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside DM threads"
+    },
+    "/dmThreads/{dmId}/calls/{callDocId}": {
+      "schema": { "$ref": "#/entities/DMCall" },
+      "description": "Active DM voice call state and WebRTC signaling"
+    }
+  }
+}

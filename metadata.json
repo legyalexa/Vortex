@@ -1,0 +1,6 @@
+{
+  "name": "Vortex",
+  "description": "Zero-microtransaction, open-source-style real-time communication platform with persistent accounts, servers, 6-digit invites, voice rooms, and rich messaging.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": []
+}
